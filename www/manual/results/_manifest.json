@@ -1,0 +1,100 @@
+{
+ "files": {
+  "data": [
+   "Data_Upload__design_plate_map.jpg"
+  ],
+  "qc": [
+   "Quality_Control__qc_cell_level.jpg",
+   "Quality_Control__qc_cells_per_well.jpg",
+   "Quality_Control__qc_flowcell_position.jpg",
+   "Quality_Control__qc_segmentation_by_well.jpg"
+  ],
+  "norm": [
+   "Normalization__norm_depth.jpg",
+   "Normalization__norm_mean_variance.jpg",
+   "Normalization__norm_cell_factors.jpg"
+  ],
+  "cluster": [
+   "Clustering_and_UMAP__umap_overview.jpg",
+   "Clustering_and_UMAP__embedding_Cluster.jpg",
+   "Clustering_and_UMAP__cluster_composition_Condition.jpg",
+   "Clustering_and_UMAP__resolution_sweep.jpg"
+  ],
+  "annot": [
+   "Cell_Annotation__annot_map.jpg",
+   "Cell_Annotation__annot_composition.jpg",
+   "Cell_Annotation__annot_modules.jpg",
+   "Cell_Annotation__annot_phase.jpg"
+  ],
+  "markers": [
+   "Markers_and_DE__markers_panel_Heatmap.jpg",
+   "Markers_and_DE__markers_panel_Dot_plot.jpg",
+   "Markers_and_DE__markers_volcano_1.jpg",
+   "Markers_and_DE__modules_score_umap.jpg"
+  ],
+  "views": [
+   "Gene_Plots__feature_view_Dot_plot_fraction_and_level.jpg",
+   "Gene_Plots__feature_view_Violin_by_group.jpg",
+   "Gene_Plots__feature_view_Feature_plots_on_the_embedding.jpg"
+  ],
+  "de": [
+   "Condition_Comparison__volcano.jpg",
+   "Condition_Comparison__composition_shifts.jpg",
+   "Condition_Comparison__de_top_targets_by_well.jpg",
+   "Condition_Comparison__de_morphology.jpg"
+  ],
+  "phospho": [
+   "Phospho_Signaling__phospho_activity.jpg",
+   "Phospho_Signaling__phospho_effect_sizes.jpg",
+   "Phospho_Signaling__phospho_by_cluster.jpg"
+  ],
+  "images": [
+   "Spatial_Images__cell_image_field.jpg",
+   "Spatial_Images__cell_gallery.jpg",
+   "Spatial_Images__groups_cells_by_gene.jpg"
+  ],
+  "spatial": [
+   "Spatial_Statistics__spatial_map.jpg",
+   "Spatial_Statistics__spatial_enrichment.jpg",
+   "Spatial_Statistics__spatial_autocorrelation.jpg",
+   "Spatial_Statistics__spatial_ripley_L.jpg"
+  ],
+  "morph": [
+   "Morphology__morph_space.jpg",
+   "Morphology__morph_features.jpg",
+   "Morphology__morph_separation.jpg"
+  ],
+  "compare": [
+   "Batch_Comparisons_00_all_comparisons__de_overview.jpg",
+   "Batch_Comparisons_00_all_comparisons__pseudobulk_pca.jpg",
+   "Batch_Comparisons_01_LPP_vs_WT__volcano_LPP_vs_WT.jpg",
+   "Batch_Comparisons_01_LPP_vs_WT__composition_LPP_vs_WT.jpg"
+  ],
+  "integrative": [
+   "Integrative_Analysis__integrative_variance.jpg",
+   "Integrative_Analysis__integrative_cross_modal.jpg",
+   "Integrative_Analysis__integrative_concordance.jpg"
+  ],
+  "traj": [
+   "Trajectory_and_Pseudotime_Analysis__trajectory_pseudotime_umap.jpg",
+   "Trajectory_and_Pseudotime_Analysis__trajectory_pseudotime_by_group.jpg",
+   "Trajectory_and_Pseudotime_Analysis__trajectory_features.jpg"
+  ],
+  "go": [
+   "GO_Enrichment__go_Dot_bubble.jpg",
+   "GO_Enrichment__go_Enrichment_map_network.jpg",
+   "GO_Enrichment__go_Gene_concept_network.jpg"
+  ],
+  "gsea": [
+   "GSEA__gsea_Dot_bubble.jpg",
+   "GSEA__gsea_Running_enrichment_score.jpg",
+   "GSEA__gsea_GSEA_ridge_plot.jpg"
+  ],
+  "kegg": [
+   "Pathway_Analysis__kegg_Dot_bubble.jpg",
+   "Pathway_Analysis__kegg_Bar.jpg",
+   "Pathway_Analysis__kegg_Enrichment_map_network.jpg"
+  ]
+ },
+ "missing": []
+}

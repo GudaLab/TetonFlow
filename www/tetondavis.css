@@ -1,0 +1,400 @@
+/* =====================================================================
+   TetonFlow :: www/tetondavis.css
+
+   The look of the lab's other apps (VisiumFlow scripts/ui_restyle.R,
+   GeomxFlow scripts/helpers_dashboard.R): a black-skin dashboard on a
+   #f4f6f9 page; settings boxes blue (#3c8dbc), figure boxes orange
+   (#FFA500), table boxes green (#008000); run buttons shinyWidgets'
+   "unite" primary.
+   ===================================================================== */
+
+:root {
+  --cd-ink:        #2b2b2b;
+  --cd-ink-soft:   #555f69;
+  --cd-line:       #d2d6de;
+  --cd-bg:         #f4f6f9;
+  --cd-card:       #ffffff;
+  --cd-accent:     #3c8dbc;   /* settings boxes, page icons, notes */
+  --cd-accent-dk:  #1f3b57;
+  --cd-accent-lt:  #eaf2f8;
+  --cd-figure:     #FFA500;   /* figure boxes */
+  --cd-table:      #008000;   /* table boxes */
+  --cd-warn:       #b26b00;
+  --cd-bad:        #b3312c;
+  --cd-good:       #1f7a4d;
+  --cd-radius:     4px;
+  --cd-shadow:     0 1px 3px rgba(0,0,0,.10);
+}
+
+body, .content-wrapper, .right-side { background-color: var(--cd-bg); }
+.content-wrapper { color: var(--cd-ink); }
+
+/* ---------------------------------------------------------------------
+   Header / sidebar (skin black, as VisiumFlow and GeomxFlow)
+   --------------------------------------------------------------------- */
+.main-header .logo { font-weight: 700; letter-spacing: .3px; }
+.sidebar-menu > li > a { white-space: normal; }
+.sidebar-menu .treeview-menu > li > a { white-space: normal; line-height: 1.3; padding-top: 6px; padding-bottom: 6px; }
+.sidebar-menu .fa, .sidebar-menu .fas, .sidebar-menu .far { width: 20px; text-align: center; }
+
+/* Steps that cannot run yet: greyed out in the sidebar (GDSP's locked
+   tabs), still showing why on hover. */
+.sidebar-menu li.cd-needs-data > a { opacity: .45; cursor: not-allowed; }
+
+/* The Run Log item's badge: running, done, failed (www/tetondavis.js) */
+.cd-runlog-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 9px;
+  font-size: 11px; font-weight: 600; line-height: 1.5; color: #ffffff; background: #3c8dbc;
+  font-variant-numeric: tabular-nums; }
+.cd-runlog-badge.done { background: #00a65a; }
+.cd-runlog-badge.failed { background: #dd4b39; }
+
+/* The page header: icon and page name, the sidebar group in grey */
+.cd-page-header { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px 2px; flex-wrap: wrap; }
+.cd-page-header h2 { margin: 0; font-size: 22px; font-weight: 600; color: #2c3e50; }
+.cd-page-header h2 .fa, .cd-page-header h2 .fas, .cd-page-header h2 svg { margin-right: 8px; color: #3c8dbc; }
+.cd-page-group { color: #6e7781; font-size: 13px; }
+
+/* Version stamp pinned under the menu */
+.cd-sidebar-foot {
+  padding: 14px 16px 20px;
+  color: #7d8f9b;
+  font-size: 11.5px;
+  line-height: 1.55;
+  border-top: 1px solid #22333f;
+  margin-top: 10px;
+}
+.cd-sidebar-foot a { color: #9db6c2; }
+
+/* ---------------------------------------------------------------------
+   Boxes: settings blue, figures orange, tables green
+   --------------------------------------------------------------------- */
+.box { border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.10); border-top: 3px solid #3c8dbc; overflow: visible; }
+.box-body { overflow: visible; }
+.box.box-warning { border-top-color: #f39c12; }
+.box.box-success { border-top-color: #00a65a; }
+.box.box-danger  { border-top-color: #dd4b39; }
+.small-box { border-radius: 6px; }
+.small-box .inner p { font-size: 14px; }
+.small-box h3 { font-size: 34px; }
+.shiny-plot-output { width: 100% !important; }
+.box-body .btn { white-space: normal; }
+/* Boxes of no other kind (help, summaries) take the settings blue: three
+   colours on a page, as in the reference apps. */
+.box.box-solid.box-info:not(.cd-box-figure):not(.cd-box-table) { border: 1px solid #3c8dbc; }
+.box.box-solid.box-info:not(.cd-box-figure):not(.cd-box-table) > .box-header { background: #3c8dbc; color: #fff; }
+.box.cd-box-settings, .box.cd-run-box { border: 1px solid #3c8dbc !important; border-top: 3px solid #3c8dbc !important; }
+.box.cd-box-settings > .box-header, .box.cd-run-box > .box-header { background: #3c8dbc !important; color: #fff !important; }
+.box.cd-box-settings > .box-header .btn-box-tool, .box.cd-run-box > .box-header .btn-box-tool { color: #fff !important; }
+/* figure / image boxes: orange; table boxes: green */
+.box.cd-box-figure { border: 1px solid #FFA500 !important; }
+.box.cd-box-figure > .box-header { background: #FFA500 !important; color: #2b2b2b !important; }
+.box.cd-box-figure > .box-header .box-title { color: #2b2b2b !important; }
+.box.cd-box-figure > .box-header .btn-box-tool { color: #2b2b2b !important; }
+.box.cd-box-table { border: 1px solid #008000 !important; }
+.box.cd-box-table > .box-header { background: #008000 !important; color: #ffffff !important; }
+.box.cd-box-table > .box-header .box-title { color: #ffffff !important; }
+.box.cd-box-table > .box-header .btn-box-tool { color: #ffffff !important; }
+/* the download buttons above a figure or table */
+.cd-result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cd-result-actions .bttn { margin: 0; }
+/* a figure or table box drawn inside another box: flat, the outer box
+   carries the colour */
+.box .box.cd-box-figure, .box .box.cd-box-table { border: 0 !important; box-shadow: none; margin-bottom: 0; }
+.box .box.cd-box-figure > .box-header, .box .box.cd-box-table > .box-header {
+  background: transparent !important; color: #2b2b2b !important; padding: 4px 0; min-height: 0; }
+.box .box.cd-box-figure > .box-header .btn-box-tool, .box .box.cd-box-table > .box-header .btn-box-tool { color: #555 !important; }
+/* the show / hide button of every box */
+.box-header .btn-box-tool[data-widget="collapse"] { font-size: 15px; padding: 2px 8px; opacity: .9; }
+.box-header .btn-box-tool[data-widget="collapse"]:hover { opacity: 1; background: rgba(255,255,255,.2); border-radius: 3px; }
+.nav-tabs-custom { border-radius: var(--cd-radius); box-shadow: var(--cd-shadow); }
+.nav-tabs-custom > .nav-tabs > li.active { border-top-color: var(--cd-accent); }
+
+/* ---------------------------------------------------------------------
+   Analysis pages: settings on the left, results on the right
+   (R/00_layout.R). The settings column stays in view while the results
+   scroll, when it fits the window (.cd-sticky, www/tetondavis.js).
+   --------------------------------------------------------------------- */
+.wrapper { overflow: clip; }      /* clip, unlike hidden, leaves sticky working */
+.cd-settings-col.cd-sticky { position: sticky; top: 62px; z-index: 5; }
+.cd-settings-col .bttn.cd-run { width: 100%; margin-bottom: 8px; }
+/* a run button in a settings box the server draws takes the box's width
+   (R/00_layout.R stacks the page's own) */
+.cd-settings-col .box-body .row > [class*="col-sm-"]:has(.cd-run) { width: 100%; }
+.cd-settings-col .box > .box-body .form-group { margin-bottom: 10px; }
+.dataTables_wrapper { margin-left: 0 !important; }
+table.dataTable { margin-left: 0 !important; margin-right: auto !important; width: 100% !important; }
+table.dataTable th, table.dataTable td { text-align: left !important; }
+
+/* ---------------------------------------------------------------------
+   Front page
+   --------------------------------------------------------------------- */
+.cd-hero {
+  background: linear-gradient(120deg, #1f3b57 0%, #3c8dbc 100%);
+  color: #fff;
+  border-radius: 6px;
+  padding: 28px 30px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+/* The banner as GeomxFlow and VisiumFlow draw it */
+.cd-hero h1 { margin: 0 0 6px; font-size: 34px; font-weight: 700; }
+.cd-hero .lead { font-size: 18px; margin-bottom: 10px; opacity: .95; }
+.cd-hero p { max-width: 980px; font-size: 15px; }
+.cd-hero-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.cd-hero-actions .btn { border-radius: 4px; }
+.cd-hero-actions .btn-default { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.55); }
+.cd-hero-actions .btn-default:hover, .cd-hero-actions .btn-default:focus { background: rgba(255,255,255,.25); color: #fff; }
+.cd-hero-actions .btn.cd-hero-main { background: #fff; color: #1f3b57; border-color: #fff; font-weight: 600; }
+.cd-hero-actions .btn.cd-hero-main:hover { background: #eaf2f8; color: #1f3b57; }
+.cd-hero .cd-hero-meta { font-size: 12.5px; opacity: .85; margin-top: 14px; }
+/* the Workflow strip and the feature lists */
+.cd-flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.cd-flow .step { flex: 1 1 150px; background: #fff; border: 1px solid #d2d6de; border-left: 4px solid #3c8dbc;
+  border-radius: 4px; padding: 10px 12px; }
+.cd-flow .step b { display: block; color: #2c3e50; margin-bottom: 3px; }
+.cd-flow .step span { color: #555; font-size: 13px; }
+.cd-flow .step.new { border-left-color: #00a65a; }
+.cd-flow .arrow { align-self: center; color: #9aa5b1; font-size: 18px; }
+.cd-feature-list { padding-left: 18px; margin: 0; }
+.cd-feature-list li { margin-bottom: 6px; }
+
+.cd-tiles { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 18px; }
+.cd-tile {
+  flex: 1 1 190px;
+  background: var(--cd-card);
+  border: 1px solid var(--cd-line);
+  border-radius: var(--cd-radius);
+  padding: 15px 17px;
+  box-shadow: var(--cd-shadow);
+}
+.cd-tile .cd-tile-n {
+  font-size: 25px; font-weight: 700; color: var(--cd-accent-dk);
+  font-variant-numeric: tabular-nums; line-height: 1.15;
+}
+.cd-tile .cd-tile-lab {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--cd-ink-soft); margin-top: 3px;
+}
+.cd-tile .cd-tile-note { font-size: 12px; color: var(--cd-ink-soft); margin-top: 6px; }
+
+/* Feature grid on the front page */
+
+/* ---------------------------------------------------------------------
+   Notes, callouts, status
+   --------------------------------------------------------------------- */
+.cd-note {
+  border-left: 3px solid var(--cd-accent);
+  background: var(--cd-accent-lt);
+  border-radius: 0 var(--cd-radius) var(--cd-radius) 0;
+  padding: 11px 15px; margin: 12px 0; font-size: 13px; line-height: 1.6;
+}
+.cd-note.cd-warn { border-left-color: var(--cd-warn); background: #fdf5e6; }
+.cd-note.cd-bad  { border-left-color: var(--cd-bad);  background: #fdeeed; }
+.cd-note.cd-good { border-left-color: var(--cd-good);  background: #ecf7f1; }
+.cd-note strong { color: var(--cd-ink); }
+
+.cd-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 620; letter-spacing: .02em;
+  background: #eef2f5; color: var(--cd-ink-soft); border: 1px solid var(--cd-line);
+}
+.cd-pill.ok   { background: #ecf7f1; color: var(--cd-good); border-color: #c6e6d5; }
+.cd-pill.warn { background: #fdf5e6; color: var(--cd-warn); border-color: #f0dcb4; }
+.cd-pill.bad  { background: #fdeeed; color: var(--cd-bad);  border-color: #f0cbc9; }
+
+/* Step / stage readiness list */
+.cd-steps { list-style: none; padding: 0; margin: 0; }
+.cd-steps li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 7px 0; border-bottom: 1px dashed var(--cd-line); font-size: 13px;
+}
+.cd-steps li:last-child { border-bottom: none; }
+.cd-steps .cd-step-i { width: 18px; text-align: center; flex: 0 0 18px; }
+
+/* ---------------------------------------------------------------------
+   Idle warning toast
+   --------------------------------------------------------------------- */
+.cd-idle-warn {
+  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 140%);
+  z-index: 10500;
+  max-width: 640px;
+  background: #2b2118; color: #fff6e6;
+  border: 1px solid #6b4f2a; border-left: 4px solid var(--cd-warn);
+  border-radius: var(--cd-radius);
+  padding: 13px 20px; font-size: 13.5px; line-height: 1.55;
+  box-shadow: 0 10px 34px rgba(0,0,0,.34);
+  transition: transform .3s ease, opacity .3s ease;
+  opacity: 0;
+}
+.cd-idle-warn.cd-visible { transform: translate(-50%, 0); opacity: 1; }
+
+/* ---------------------------------------------------------------------
+   Shutdown overlay
+   --------------------------------------------------------------------- */
+.cd-shutdown-overlay {
+  position: fixed; inset: 0; z-index: 20000;
+  background: linear-gradient(160deg, #0b1a22 0%, #10303d 100%);
+  display: flex; align-items: center; justify-content: center;
+  padding: 30px; opacity: 0; transition: opacity .45s ease;
+}
+.cd-shutdown-overlay.cd-visible { opacity: 1; }
+.cd-shutdown-card {
+  max-width: 620px; color: #e8f1f5; text-align: left;
+  font-family: inherit;
+}
+.cd-shutdown-mark {
+  font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+  color: #7fc4d8; margin-bottom: 14px; font-weight: 650;
+}
+.cd-shutdown-card h1 {
+  font-size: 28px; font-weight: 680; margin: 0 0 16px; color: #fff;
+  letter-spacing: -.3px;
+}
+.cd-shutdown-body { font-size: 15.5px; line-height: 1.65; margin: 0 0 14px; }
+.cd-shutdown-hint { font-size: 13.5px; line-height: 1.65; color: #a8c3ce; margin: 0 0 18px; }
+.cd-shutdown-cmd {
+  background: rgba(0,0,0,.34); border: 1px solid #24505f; color: #cfe8f0;
+  border-radius: 6px; padding: 10px 14px; font-size: 13px; margin: 0 0 16px;
+}
+.cd-shutdown-meta {
+  font-size: 11.5px; color: #6e909d; letter-spacing: .04em;
+  border-top: 1px solid #1d3f4d; padding-top: 12px; margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Tables, plots, misc
+   --------------------------------------------------------------------- */
+table.dataTable { font-size: 12.7px; }
+table.dataTable thead th { border-bottom: 2px solid var(--cd-line); font-weight: 640; }
+.dataTables_wrapper .dataTables_filter input { border: 1px solid var(--cd-line); border-radius: 4px; }
+
+.btn { border-radius: 4px; font-size: 13px; }
+.btn-xs { font-size: 11.5px; }
+
+.irs--shiny .irs-bar, .irs--shiny .irs-single { background: var(--cd-accent); border-color: var(--cd-accent); }
+.irs--shiny .irs-handle > i:first-child { background: var(--cd-accent-dk); }
+
+.cd-scroll-y { overflow-y: auto; }
+.cd-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.cd-dim  { color: var(--cd-ink-soft); }
+.cd-small { font-size: 12px; }
+
+[data-cd-copy] { cursor: pointer; }
+[data-cd-copy].cd-copied { outline: 2px solid var(--cd-good); }
+
+/* Keep the busy spinner from covering the download buttons */
+.shiny-busy-indicator { z-index: 9000; }
+
+@media (max-width: 767px) {
+  .cd-hero { padding: 22px 20px; }
+  .cd-hero h1 { font-size: 23px; }
+  .cd-tile { flex-basis: 100%; }
+}
+
+
+/* ---------------------------------------------------------------------
+   Run status: header indicator, "Now" box, console (www/tetondavis.js)
+   --------------------------------------------------------------------- */
+.cd-run-indicator {
+  display: inline-block; padding: 3px 10px 3px 22px; border-radius: 11px;
+  font-size: 12px; line-height: 16px; color: #e8f1f5; position: relative;
+  background: rgba(255,255,255,.10); max-width: 420px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+}
+.cd-run-indicator::before {
+  content: ""; position: absolute; left: 8px; top: 7px; width: 8px; height: 8px;
+  border-radius: 50%; background: #2ecc71;
+}
+.cd-run-indicator.cd-busy::before { background: #f5b041; animation: cd-pulse 1s infinite; }
+.cd-run-indicator.cd-failed::before { background: #e74c3c; }
+@keyframes cd-pulse { 0% { opacity: 1; } 50% { opacity: .25; } 100% { opacity: 1; } }
+
+.cd-run-now { font-size: 14px; padding: 10px 12px; border-radius: 4px;
+              border-left: 4px solid #2ecc71; background: #f4faf6; }
+.cd-run-now.cd-busy { border-left-color: #f5b041; background: #fdf6ea; }
+.cd-run-now.cd-failed { border-left-color: #e74c3c; background: #fdf0ef; }
+
+/* ---- Run Log (R/mod_runlog.R), as GeomxFlow's ----------------------- */
+.cd-rl-field { background: #f7f9fb; border: 1px solid #d2d6de; border-radius: 4px; padding: 6px 10px;
+  margin: 3px 0 10px; font-size: 12.5px; white-space: pre-wrap; word-break: break-word; min-height: 2.2em; }
+.cd-rp-track.progress { margin-bottom: 14px; height: 22px; }
+.cd-rp-track .progress-bar { transition: width .4s ease; line-height: 22px; font-weight: 600; }
+/* Cancel running analysis (R/mod_runlog.R), as XeniumFlow's */
+.cd-cancel-row { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.cd-cancel-run[disabled] { opacity: .55; cursor: not-allowed; }
+.cd-cancel-run .fa, .cd-cancel-run .fas { margin-right: 4px; }
+.cd-cancel-note { color: #8a5a00; font-size: 12.5px; }
+.cd-console-note { color: #555555; margin-bottom: 8px; }
+.cd-console-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 8px; }
+.cd-console-toolbar label { font-weight: normal; margin: 0; cursor: pointer; }
+.cd-console-toolbar input[type='checkbox'] { margin: 0 4px 0 0; vertical-align: -1px; }
+.cd-console-toolbar select { width: auto; display: inline-block; }
+.cd-console-toolbar .shiny-download-link { width: auto; margin-bottom: 0; }
+.cd-console-toolbar .cd-console-count { color: #6e7781; font-size: 12px; margin-left: auto; }
+.cd-console-legend { font-size: 12px; color: #555555; margin-bottom: 6px; }
+.cd-console-legend span { margin-right: 14px; white-space: nowrap; }
+.cd-console-legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 2px;
+  margin-right: 5px; vertical-align: 0; background: currentColor; }
+.cd-console { height: 520px; overflow: auto; margin: 0; background: #fbfbfb; color: #1f1f1f;
+  border: 1px solid #d0d7de; border-radius: 4px; padding: 8px 12px;
+  font-family: Consolas, 'Lucida Console', Menlo, Monaco, 'Courier New', monospace;
+  font-size: 12.5px; line-height: 1.45; white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
+/* pre-wrap on each line, not the console: the line breaks between the
+   lines the server draws would otherwise show as blank lines */
+.cd-console .cl { white-space: pre-wrap; }
+.cd-console.nowrap .cl { white-space: pre; word-break: normal; overflow-wrap: normal; }
+.cd-console:focus { outline: 2px solid #3c8dbc; outline-offset: 1px; }
+.cd-console .cl { min-height: 1.45em; }
+.cd-console .cl.cl-cleared { display: none; }
+/* the selected run's settings and messages: wrapped, scrolled when long */
+#runlog-sel_params, #runlog-sel_msgs { white-space: pre-wrap; word-break: break-word; max-height: 360px;
+  overflow-y: auto; font-size: 12px; }
+.cd-console .cl-out, .cd-console-legend .cl-out { color: #1f1f1f; }
+.cd-console .cl-message, .cd-console-legend .cl-message { color: #a3420b; }
+.cd-console .cl-warning, .cd-console-legend .cl-warning { color: #8a5a00; }
+.cd-console .cl-error, .cd-console-legend .cl-error { color: #c62828; font-weight: 600; }
+.cd-console .cl-error { background: #fdecea; }
+.cd-console .cl-success, .cd-console-legend .cl-success { color: #1a7f37; }
+.cd-console .cl-click, .cd-console-legend .cl-click { color: #1a7f37; font-weight: 600; }
+.cd-console .cl-nav, .cd-console-legend .cl-nav { color: #6f42c1; }
+.cd-console .cl-event, .cd-console-legend .cl-event { color: #57606a; }
+.cd-console .cl-log, .cd-console-legend .cl-log { color: #00796b; }
+.cd-console .cl-info { color: #6e7781; font-style: italic; }
+.cd-console.filter-actions .cl:not(.cl-click):not(.cl-nav):not(.cl-event):not(.cl-success):not(.cl-error) { display: none; }
+.cd-console.filter-issues .cl:not(.cl-warning):not(.cl-error) { display: none; }
+
+/* "What this shows", above a figure */
+.cd-about { background: #f4f8fb; border-left: 3px solid #3c8dbc; padding: 6px 10px;
+            margin: 0 0 8px 0; font-size: 12.5px; line-height: 1.45; color: #2b2b2b; }
+.cd-about ul { margin: 4px 0 0 0; padding-left: 18px; }
+.cd-about li { margin: 1px 0; }
+.cd-about .cd-tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 5px;
+                    border-radius: 3px; background: #dde8f0; color: #234; margin-right: 4px; }
+
+/* ---- Sample sheet: what can be typed into, and what is edited -------- */
+.cd-sheet table.dataTable tbody td { cursor: text; }
+.cd-sheet table.dataTable tbody td.cd-locked { cursor: default; color: #5f6b76; background: #f1f4f6; }
+.cd-sheet table.dataTable tbody td:not(.cd-locked):hover { box-shadow: inset 0 0 0 1px var(--cd-accent); }
+.cd-sheet table.dataTable tbody td.cd-edited { background: #fff3cd; }
+.cd-sheet table.dataTable tbody td input { width: 100%; box-sizing: border-box; padding: 2px 5px;
+  border: 1.5px solid var(--cd-accent); border-radius: 3px; font: inherit; }
+.cd-note.cd-pending { border-left-color: #c58a00; background: #fff8e1; }
+.cd-fill-row { margin-top: 4px; }
+.cd-fill-go { margin-top: 25px; }
+.cd-note kbd { font-size: 11px; padding: 1px 4px; border-radius: 3px; background: #fff;
+  border: 1px solid #c9d2da; color: var(--cd-ink); box-shadow: none; }
+
+/* ---- Run buttons: one look on every tab --------------------------------
+   cd_run_button() (R/download_helpers.R) draws every button that starts a
+   computation, as shinyWidgets' actionBttn(style = "unite", color =
+   "primary"), the run button of VisiumFlow and GeomxFlow. Its panel is a
+   settings box (blue); one the server draws takes .cd-run-box from
+   www/tetondavis.js, coloured the same. */
+.bttn.cd-run { font-weight: 600; }
+.bttn.cd-run[disabled], .bttn.cd-run.disabled { opacity: .55; cursor: not-allowed; }
+.bttn.cd-run .fa, .bttn.cd-run .fas { margin-right: 4px; }
+
+/* the example download's progress bar (Bootstrap's, as on the Run Log page) */
+.cd-dl-progress { height: 20px; margin: 10px 0 4px; background: #e9eef3; }
+.cd-dl-progress .progress-bar { min-width: 3em; line-height: 20px; font-size: 12px; font-weight: 600;
+                                transition: width .6s ease; }
