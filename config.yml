@@ -1,0 +1,65 @@
+# =====================================================================
+# TetonFlow :: config.yml
+#
+# Optional. Every setting below has a built-in default, and every one can
+# also be set with an environment variable (shown in brackets), which
+# takes precedence over this file. Delete this file and the app still
+# runs on its defaults.
+#
+# Read by R/00_config.R at startup.
+# =====================================================================
+
+default:
+
+  # --- session lifetime ---------------------------------------------
+  # The app closes itself after this many minutes with no interaction
+  # from any connected browser, after showing every open session an
+  # explanatory notice. 1440 = 24 hours.
+  idle_minutes: 1440          # [TETONDAVIS_IDLE_MIN]
+  idle_check_seconds: 60      # [TETONDAVIS_IDLE_CHECK_SEC]
+  idle_grace_seconds: 20      # [TETONDAVIS_IDLE_GRACE_SEC]
+  idle_enabled: true          # [TETONDAVIS_IDLE_ENABLED]   false = never close
+  # true  = quit the R process on idle (right for a desktop launch)
+  # false = close the browser sessions but keep serving (right behind a
+  #         reverse proxy, where the supervisor owns the process)
+  idle_stop_process: true     # [TETONDAVIS_IDLE_STOP_PROCESS]
+
+  # --- visitor counter ----------------------------------------------
+  # Where the front-page visitor number is kept. Empty = visitor_count.txt
+  # in the app folder, falling back to the user's home directory if the
+  # app folder is read-only. Point several app instances at one shared
+  # path to pool their counts.
+  visitor_file: ""            # [TETONDAVIS_VISITS]
+
+  # --- limits --------------------------------------------------------
+  max_upload_mb: 16384        # [TETONDAVIS_MAX_UPLOAD_MB]  16 GB
+  plot_max_cells: 60000       # [TETONDAVIS_PLOT_MAX_CELLS] subsample above this
+  cluster_max_cells: 250000   # [TETONDAVIS_CLUSTER_MAX_CELLS]
+  threads: 0                  # [TETONDAVIS_THREADS] 0 = auto (cores - 1)
+  workers: 0                  # [TETONDAVIS_WORKERS] 0 = auto
+
+  # --- statistics ----------------------------------------------------
+  fdr_alpha: 0.05             # [TETONDAVIS_FDR]
+  lfc_floor: 0.25             # [TETONDAVIS_LFC_FLOOR]  reporting floor only
+  min_cells_per_well: 200     # [TETONDAVIS_MIN_CELLS_WELL]
+
+  # --- figures -------------------------------------------------------
+  export_dpi: 300             # [TETONDAVIS_DPI]
+  base_font_size: 12          # [TETONDAVIS_BASE_SIZE]
+  font_family: ""             # [TETONDAVIS_FONT] "" = device default
+
+  # --- built-in examples ----------------------------------------------
+  # The examples are not in the code repository (too large for GitHub).
+  # When one is chosen and is not on this computer, the app downloads its
+  # zip from this folder, with a progress bar, unpacks it into example_dir
+  # and loads it (config/example_download.json lists the files and their
+  # SHA-256). Once there, it loads at once.
+  example_url: "https://www.gudalab-rtools.net/TetonFlow/example/"   # [TETONDAVIS_EXAMPLE_URL]
+  example_auto_download: false # [TETONDAVIS_EXAMPLE_AUTO]  true = also fetch the default one at startup
+  example_dir: ""             # [TETONDAVIS_EXAMPLE_DIR]  "" = example_data/ in the app folder
+  example_default: hela_lpp   # [TETONDAVIS_EXAMPLE]  hela_lpp or a549_crispr
+
+  # --- startup -------------------------------------------------------
+  # true skips the dependency check (faster start; use once you know the
+  # library is complete).
+  skip_depcheck: false        # [TETONDAVIS_SKIP_DEPCHECK]

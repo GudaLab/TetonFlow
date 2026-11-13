@@ -1,0 +1,37 @@
+{
+  "base_url": "https://www.gudalab-rtools.net/TetonFlow/example/",
+  "default": "hela_lpp",
+  "note": "Each zip holds one folder, <id>/, which is unpacked into example_data/. Rebuild the zips and this file's checksums with: python setup/make_example_zips.py",
+  "examples": [
+    {
+      "id": "hela_lpp",
+      "label": "HeLa, untreated vs lambda phosphatase (Element public run ACE-3376)",
+      "short": "HeLa \u00b1 lambda phosphatase",
+      "readouts": "RNA, protein, phospho-protein, Cell Painting, morphology, images",
+      "doi": "10.1101/2025.05.03.651997",
+      "file": "TetonDAVis_example_hela_lpp.zip",
+      "sha256": "bccdd5c2e06cdc8ff19e469b381d7f9db1f6c348b604394a154d3c43ec3e9f8f",
+      "bytes": 132582312,
+      "unpacked_bytes": 132999409,
+      "files": 106,
+      "cells": 21273,
+      "columns": 1437,
+      "run": "ACE-3376"
+    },
+    {
+      "id": "a549_crispr",
+      "label": "A549 IL-1beta time course x CRISPR screen (Element public run WHTF-1078)",
+      "short": "A549 IL-1\u03b2 \u00d7 CRISPR screen",
+      "readouts": "protein, phospho-protein, Cell Painting, morphology, CRISPR guides, images (no RNA)",
+      "doi": "10.1101/2025.10.11.681797",
+      "file": "TetonDAVis_example_a549_crispr.zip",
+      "sha256": "792c477f9f992e4a07d1f3626ab42101a61fcaabb89c158bacc75e2cb0b84b38",
+      "bytes": 162943046,
+      "unpacked_bytes": 163078861,
+      "files": 104,
+      "cells": 31672,
+      "columns": 695,
+      "run": "WHTF-1078"
+    }
+  ]
+}
